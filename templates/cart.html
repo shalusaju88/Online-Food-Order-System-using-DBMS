@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-panel" style="max-width: 800px; margin: 0 auto;">
+    <h2 style="margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between;">
+        Your Shopping Cart 🛒
+        <a href="{{ url_for('menu') }}" class="btn-outline" style="text-decoration: none; font-size: 0.9rem;">Keep Shopping</a>
+    </h2>
+
+    {% if cart_items %}
+        <table class="glass-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in cart_items %}
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <img src="{{ entry.item.image_url }}" alt="{{ entry.item.name }}" style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover;">
+                            <strong>{{ entry.item.name }}</strong>
+                        </div>
+                    </td>
+                    <td>${{ "%.2f"|format(entry.item.price) }}</td>
+                    <td>
+                        <span style="background: rgba(255,255,255,0.1); padding: 5px 10px; border-radius: 5px; font-weight: bold;">
+                            {{ entry.quantity }}
+                        </span>
+                    </td>
+                    <td style="font-weight: bold; color: var(--primary);">${{ "%.2f"|format(entry.subtotal) }}</td>
+                    <td>
+                        <form action="{{ url_for('cart') }}" method="POST" style="margin: 0;">
+                            <input type="hidden" name="item_id" value="{{ entry.item.id }}">
+                            <input type="hidden" name="action" value="remove">
+                            <button type="submit" class="btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Remove ✕</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center;">
+            <p style="font-size: 1.2rem; color: #a4b0be;">Total Amount:</p>
+            <h2 style="color: var(--primary); font-size: 2.5rem;">${{ "%.2f"|format(total) }}</h2>
+        </div>
+
+        <div style="margin-top: 2rem; text-align: right;">
+            <form action="{{ url_for('cart') }}" method="POST">
+                <input type="hidden" name="action" value="checkout">
+                <button class="btn-solid" style="padding: 1rem 3rem; font-size: 1.2rem;">Place Order Now ✅</button>
+            </form>
+        </div>
+
+    {% else %}
+        <div style="text-align: center; padding: 3rem;">
+            <h3 style="color: #a4b0be; margin-bottom: 2rem;">Your cart is empty</h3>
+            <a href="{{ url_for('menu') }}" class="btn-solid" style="text-decoration: none;">Browse Menu</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

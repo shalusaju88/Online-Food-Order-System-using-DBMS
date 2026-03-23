@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Admin Dashboard 🛡️</h2>
+        <span style="background: rgba(255, 71, 87, 0.2); color: var(--primary); padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9rem;">Total Orders: {{ orders|length }}</span>
+    </div>
+
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date & Time</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td><strong>#ORD-{{ '%04d' % order.id }}</strong></td>
+                <td>{{ order.username }}</td>
+                <td>{{ order.order_date }}</td>
+                <td style="font-weight: bold; color: var(--primary);">${{ "%.2f"|format(order.total_amount) }}</td>
+                <td>
+                    <span class="statusBadge status-{{ order.status }}">
+                        {{ order.status }}
+                    </span>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 2rem; color: #747d8c;">No orders found in the database.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

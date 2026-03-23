@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-text">
+        <h1>Taste the Magic <br>of Fine Food</h1>
+        <p>Experience the most intuitive database-powered food delivery system. Enjoy premium glassmorphism Ul backed by a robust SQLite DBMS backend.</p>
+        <a href="{{ url_for('menu') }}" class="btn-solid" style="display: inline-block; padding: 1rem 2rem; font-size: 1.2rem;">Order Now 🍕</a>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=600" alt="Delicious Burger">
+    </div>
+</div>
+{% endblock %}

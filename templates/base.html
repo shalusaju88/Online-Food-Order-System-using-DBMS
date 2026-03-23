@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SavorDash - Premium Food Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="blob-bg">
+        <div class="blob1"></div>
+        <div class="blob2"></div>
+        <div class="blob3"></div>
+    </div>
+    
+    <nav class="glass-nav">
+        <div class="logo">
+            <a href="{{ url_for('index') }}">🍕 SavorDash</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('menu') }}">Menu</a></li>
+            <li>
+                <a href="{{ url_for('cart') }}" class="cart-link">
+                    Cart 🛒
+                    {% if session.cart %}
+                        <span class="badge">{{ session.cart|length }}</span>
+                    {% endif %}
+                </a>
+            </li>
+            {% if session.user_id %}
+                <li><a href="{{ url_for('orders') }}">My Orders</a></li>
+                {% if session.role == 'admin' %}
+                    <li><a href="{{ url_for('admin') }}">Admin</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('logout') }}" class="btn-outline">Logout ({{ session.username }})</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}" class="btn-solid">Login</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SavorDash Food Order System DB Project</p>
+    </footer>
+    
+    <script>
+        // Auto-hide flash messages
+        setTimeout(function() {
+            let flashes = document.querySelectorAll('.flash');
+            flashes.forEach(flash => {
+                flash.style.opacity = '0';
+                setTimeout(() => flash.remove(), 500);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Our Menu</h2>
+    {% if session.cart %}
+        <a href="{{ url_for('cart') }}" class="btn-solid" style="text-decoration: none;">View Cart ({{ session.cart|length }})</a>
+    {% endif %}
+</div>
+
+<div class="menu-grid">
+    {% for item in items %}
+    <div class="glass-panel menu-card">
+        <div style="overflow: hidden;">
+            <img src="{{ item.image_url }}" alt="{{ item.name }}" class="menu-img">
+        </div>
+        <div class="menu-content">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <div class="menu-footer">
+                <span class="price">${{ "%.2f"|format(item.price) }}</span>
+                <form action="{{ url_for('cart') }}" method="POST" style="margin: 0;">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <input type="hidden" name="action" value="add">
+                    <button type="submit" class="add-btn">+ Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

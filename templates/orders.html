@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-panel">
+    <h2>My Order History 📦</h2>
+    <p style="color: #a4b0be; margin-bottom: 2rem;">Track your past and current food orders here.</p>
+
+    {% if orders %}
+        <table class="glass-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date & Time</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td><strong>#ORD-{{ '%04d' % order.id }}</strong></td>
+                    <td>{{ order.order_date }}</td>
+                    <td style="font-weight: bold;">${{ "%.2f"|format(order.total_amount) }}</td>
+                    <td>
+                        <span class="statusBadge status-{{ order.status }}">
+                            {{ order.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div style="text-align: center; padding: 2rem;">
+            <p style="color: #747d8c;">You haven't placed any orders yet.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

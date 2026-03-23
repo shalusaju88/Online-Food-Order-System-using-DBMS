@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-panel">
+    <h2>Database Viewer 🗄️</h2>
+    <p style="color: #a4b0be; margin-bottom: 2rem;">Viewing all tables and records in <code>database.db</code></p>
+
+    {% for table_name, rows in db_data.items() %}
+        <div style="margin-bottom: 3rem;">
+            <h3 style="color: var(--primary); margin-bottom: 1rem; text-transform: uppercase;">Table: {{ table_name }}</h3>
+            
+            {% if rows %}
+                <div style="overflow-x: auto;">
+                    <table class="glass-table" style="font-size: 0.9rem;">
+                        <thead>
+                            <tr>
+                                {% for key in rows[0].keys() %}
+                                    <th>{{ key }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in rows %}
+                                <tr>
+                                    {% for value in row.values() %}
+                                        <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ value }}</td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p style="color: #747d8c; padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 10px;">(Empty Table)</p>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
